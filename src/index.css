@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cairo: 'Cairo', sans-serif;
+  --font-grotesk: 'Space Grotesk', sans-serif;
+  --color-surface: #fafaf9;
+  --color-surface-warm: #f5f0eb;
+  --color-ink: #1a1a2e;
+  --color-ink-light: #4a4a5e;
+  --color-accent: #2d2d44;
+  --color-accent-soft: #e8e8f0;
+  --color-hover-glow: #d4d0e8;
+  --color-pressed: #c8c4d8;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-cairo);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* Subtle dot pattern on background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #d4d0e8 0.8px, transparent 0.8px);
+  background-size: 28px 28px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes float-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(45, 45, 68, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(45, 45, 68, 0);
+  }
+}
+
+@keyframes title-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
